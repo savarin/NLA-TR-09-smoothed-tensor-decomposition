@@ -7,13 +7,15 @@ fixed axes with random signs, it recovers T exactly after 66r − 4 solves, for 
 draws, whatever the signs; each solve is unique and strictly lowers the residual. For r = 1 three fits suffice:
 with n = 2, a = (1, 0), b = (1, 1) and c = (1, 2), they give (a, e₁, e₁), (a, b, e₁) and (a, b, c), and the
 squared residual falls from 10 to 9, 8 and 0. This answers problem TR-09 of OpenProblemsInNLA, which asks for
-width o(r²); the earlier guarantee for arbitrary bases used O(r²).
+width o(r²); the earlier ALS guarantee of Arvanitakis, Srinivas and Vijayaraghavan used width O(r²). A preprint by
+Pullagurla (Zenodo, 17 December 2026) reports a separate answer: four whole-factor updates at width 8r − 1 that
+choose among tied minimizers.
 
 ## Status
 
 | Part | State |
 |---|---|
-| Paper | final, 17 pages (`paper/preprint.tex`, SHA-256 `87fa12d3…`). No human review. AI checks only; the last read `9bc69c88…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
+| Paper | final, 17 pages (`paper/preprint.tex`, SHA-256 `58794c23…`). No human review. AI checks only; the last read `9bc69c88…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | one theorem; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 

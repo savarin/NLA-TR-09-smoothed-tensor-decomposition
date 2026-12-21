@@ -2,7 +2,7 @@
 
 *Finite termination of block alternating least squares for smoothed tensors at linear width*
 
-A preprint dated 20 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 17 pages.
+A preprint dated 21 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 17 pages.
 [BLUEPRINT.md](../BLUEPRINT.md) maps each step to its Lean file.
 
 ## Highlights
@@ -15,8 +15,8 @@ A preprint dated 20 December 2026, not peer reviewed: [preprint.pdf](preprint.pd
   behind. Their products encode a matrix polynomial; the last block fits every residual slice in its span
   (Sections 5–7).
 - **Left open.** Section 10: the theorem is about exact real arithmetic, with no bit-complexity or stability
-  bound. Its three questions ask for a smaller linear width, for a polynomial number of bits, and for updates of
-  whole factor matrices from an absolutely continuous random start.
+  bound. Its three questions ask for a smaller linear width with unique, strictly improving solves, for a
+  polynomial number of bits, and for updates of whole factor matrices from an absolutely continuous random start.
 
 ## Contents
 
@@ -37,7 +37,7 @@ A preprint dated 20 December 2026, not peer reviewed: [preprint.pdf](preprint.pd
 | File | What it is |
 |---|---|
 | [preprint.pdf](preprint.pdf) | the paper, 17 pages |
-| [preprint.tex](preprint.tex) | its source, SHA-256 `87fa12d3…` |
+| [preprint.tex](preprint.tex) | its source, SHA-256 `58794c23…` |
 | [refs.bib](refs.bib) | the references |
 | [style.sty](style.sty) | the style shared by papers made from the template |
 

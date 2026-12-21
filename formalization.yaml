@@ -12,7 +12,8 @@ project:
     the signs; every solve is unique and strictly lowers the residual, and every run costs at most
     10⁷(n+1)⁵(r+1)⁴ operations. For r = 1, n = 2, a = (1, 0), b = (1, 1), c = (1, 2), three fits
     lower the squared residual from 10 to 9, 8, 0. Arvanitakis, Srinivas and Vijayaraghavan asked
-    for width o(r²); the earlier guarantee for arbitrary bases used O(r²).
+    for width o(r²); their earlier ALS guarantee used width O(r²). Pullagurla's preprint of
+    17 December 2026 reports a separate answer at width 8r − 1 with tied minimizers.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -103,6 +104,39 @@ sources:
     note: >-
       Claims an obstruction for whole-factor ALS from almost every start; the paper explains in
       Section 1 why it does not apply to these blocks and starts. Not used.
+  - title: "Four alternating least-squares updates almost surely fit tensors with Gaussian-perturbed factors. Linear width, prescribed ties (Lean 4 verifies minimization and exact fit)"
+    authors: ["A. R. Pullagurla"]
+    type: "manuscript"
+    id: "doi:10.5281/zenodo.25313256"
+    location: "Theorems 1, 9 and 11"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Reports a separate answer with whole-factor updates and tied minimizers; compared in
+      Sections 1 and 10. Not used.
+  - title: "Tensor Decomposition by Iterative Whitening and Rank-One ALS"
+    authors: ["512 Lab"]
+    type: "manuscript"
+    id: "doi:10.5281/zenodo.25391194"
+    location: "Main theorem and Appendices D–F"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Compression and whitening before rank-one ALS; r-term relative-error approximation
+      for full-column-rank factors, with conditioning-dependent cost. Appendices E–F give
+      cyclic ALS refinement on the original tensor given a condition-number upper bound.
+      Compared in Section 1. Not used in the proof.
+  - title: "Overparameterization Can Destabilize Parallel Alternating Least Squares"
+    authors: ["X. Li"]
+    type: "manuscript"
+    id: "doi:10.5281/zenodo.25108136"
+    location: "Theorems 3.3 and 3.4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Local instability of undamped, column-normalized parallel ALS at exact fits with
+      unique whole-factor solves, for full-column-rank target factors and r < k <= r^2.
+      Mentioned in Section 1. Not used in the proof.
 
 status:
   scope: >-

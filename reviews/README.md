@@ -47,9 +47,12 @@ of the author's workspace; that check's output concerns the workspace, not the p
 
 ## What changed since the last audit
 
-The paper is the reviewed revision with three changes, and its files are renamed: `paper/paper.tex` and
+The paper is the reviewed revision with four changes, and its files are renamed: `paper/paper.tex` and
 `paper/paper.pdf` are now `paper/preprint.tex` and `paper/preprint.pdf`. The AI disclosure section is added before
 the references. The title is given as `\title{…}`, with the short running head set by `\renewcommand{\shorttitle}`
 instead of `\title[…]`, so that the records check finds it; the PDF's text is unchanged. Page one's foot says
-"Preprint, 20 December 2026. Not peer reviewed." Nothing else in the paper, `paper/refs.bib` or `paper/style.sty` has
-changed.
+"Preprint, 21 December 2026. Not peer reviewed." On 21 December, Section 1 gained a discussion of three December 2026
+preprints, by Pullagurla, 512 Lab and Li, with their entries in `paper/refs.bib`, and the first further question in
+Section 10 is narrowed to methods whose solves are unique and strictly improving, after a sentence citing
+Pullagurla's reported widths. Theorem 1 and its proof are unchanged. Nothing else in the paper, `paper/refs.bib` or
+`paper/style.sty` has changed.
