@@ -1,6 +1,6 @@
 # Blueprint
 
-How the Lean proof in `lean/` follows the paper, `paper/paper.tex`. The statement in `lean/Challenge.lean` was
+How the Lean proof in `lean/` follows the paper, `paper/preprint.tex`. The statement in `lean/Challenge.lean` was
 approved on 19 December 2026 after two rounds of review, the first of which asked for the arithmetic-cost clause,
 and has not changed since (SHA-256 `82aa08bd…`). Numbers below are the paper's: Theorem 1, Lemmas 3–15 and
 Sections 1–9.

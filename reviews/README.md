@@ -27,7 +27,7 @@ with text it never read.
 
 An example verdict line:
 
-> Correct. Read `paper/paper.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
+> Correct. Read `paper/preprint.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
 > the remark in Section 3 not checked.
 
 ## Audits in this folder
@@ -67,12 +67,15 @@ The revision it read, its PDF and `changes.md` are kept byte for byte in [revisi
 report name the folders it was written in: `tr09-paper/paper/` is that revision, and `tr09-paper/sources/` held the
 catalog question, the [catalog's TR-09 page at `a80a92e`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/a80a92e75fe1cc51c038c1cc9e572ef7860f09eb/tensor-computations/TR-09/README.md)
 byte for byte (`6c193a28…`). One machine path in the report, the Lean repository's, is shortened to `~`, as in the
-verification records; the report is otherwise unchanged. The report's closing section describes a file-rule check
+verification records; the report is otherwise unchanged. The report calls the paper `paper.tex`, its file name until
+20 December; it is now `paper/preprint.tex`. The report's closing section describes a file-rule check
 of the author's workspace; that check's output concerns the workspace, not the proof, and is not kept.
 
 ## What changed since the last audit
 
-The paper is the reviewed revision with two changes to `paper/paper.tex`. The AI disclosure section is added before
+The paper is the reviewed revision with three changes, and its files are renamed: `paper/paper.tex` and
+`paper/paper.pdf` are now `paper/preprint.tex` and `paper/preprint.pdf`. The AI disclosure section is added before
 the references. The title is given as `\title{…}`, with the short running head set by `\renewcommand{\shorttitle}`
-instead of `\title[…]`, so that the records check finds it; the PDF's text is unchanged. Nothing else in
-`paper/paper.tex`, `paper/refs.bib` or `paper/style.sty` has changed.
+instead of `\title[…]`, so that the records check finds it; the PDF's text is unchanged. Page one's foot says
+"Preprint, 20 December 2026. Not peer reviewed." Nothing else in the paper, `paper/refs.bib` or `paper/style.sty` has
+changed.

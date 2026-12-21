@@ -13,7 +13,7 @@ width o(r²); the earlier guarantee for arbitrary bases used O(r²).
 
 | Part | State |
 |---|---|
-| Paper | final, 17 pages (`paper/paper.tex`, SHA-256 `bd9c8564…`). No human review. AI checks only; the last read `9bc69c88…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
+| Paper | final, 17 pages (`paper/preprint.tex`, SHA-256 `87fa12d3…`). No human review. AI checks only; the last read `9bc69c88…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | one theorem; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 
