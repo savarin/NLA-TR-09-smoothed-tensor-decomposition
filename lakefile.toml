@@ -1,4 +1,4 @@
-name = "math"
+name = "nla-tr-09"
 version = "0.1.0"
 fixedToolchain = true
 keywords = ["math"]
