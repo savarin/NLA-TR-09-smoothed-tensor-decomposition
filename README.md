@@ -81,7 +81,8 @@ cover every later commit.
 
 ## Novelty and audience
 
-Before this proof the catalog listed TR-09 as partially resolved; it has not yet been submitted to the catalog.
+Before this proof the catalog listed TR-09 as partially resolved; it was submitted to the catalog on 21 December
+2026 (pull request #473).
 GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol formalizes it in Lean. The author
 directs the research, verification and exposition. The proof has not been examined in depth by human experts; the
 novelty of its ideas has not been established. It has been checked by AI agents; see [reviews/](reviews/README.md).
