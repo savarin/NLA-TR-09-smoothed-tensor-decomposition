@@ -1,23 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Palomar reads this file. Every value below is a placeholder: replace the text, keep the structure.
+# Complete formalization of the paper's Theorem 1, the cost bound on every run included.
 version: "v0.4"
 
 project:
-  name: "One plus one is two"
-  # The registry abstract, shown word for word: one paragraph, about 100 words.
-  #   1. "Let A be ...": the objects in one sentence, no result yet.
-  #   2. "Then ...": the result. Use notation only for the claim itself, naming
-  #      each symbol in the same clause; say everything else in words.
-  #   3. One example a reader can check in their head: a 2 × 2 matrix, or
-  #      concrete values of the parameters.
-  #   4. Context: who asked, and the best earlier result.
-  #   Stay faithful to two sources: take symbols and terms from the problem as
-  #   posed, and claim exactly what the Lean statement proves. Spend a few words
-  #   on accuracy rather than round off; where the two sources differ, say how.
-  #   State the result only, not the paper or the proof method. While Lean steps
-  #   are open, add one sentence saying how many. Unicode, not LaTeX; no diagrams.
+  name: "Finite termination of block alternating least squares at linear width"
   description: >-
-    Placeholder: the abstract, following the comment above.
+    Let A, B and C be real n × r matrices, n ≥ r + 1, whose entries are arbitrary fixed numbers
+    plus independent Gaussian noise of variance ρ²/n, ρ > 0, and let T = Σᵢ aᵢ ⊗ bᵢ ⊗ cᵢ. Then for
+    r ≥ 2 block alternating least squares with 11r columns per factor, started from fixed axes
+    with random signs, recovers T exactly in 66r − 4 solves outside one null set of draws, whatever
+    the signs; every solve is unique and strictly lowers the residual, and every run costs at most
+    10⁷(n+1)⁵(r+1)⁴ operations. For r = 1, n = 2, a = (1, 0), b = (1, 1), c = (1, 2), three fits
+    lower the squared residual from 10 to 9, 8, 0. Arvanitakis, Srinivas and Vijayaraghavan asked
+    for width o(r²); the earlier guarantee for arbitrary bases used O(r²).
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -25,42 +20,98 @@ project:
   license: "Apache-2.0"
 
 classification:
-  arxiv: ["math.GM"]
-  msc2020: ["00A05"]
+  arxiv: ["math.NA", "cs.LG"]
+  msc2020: ["15A69", "65F99", "90C26"]
 
+# Sources follow the paper's Section 1. The proof is our own and adapts no source's arguments.
 sources:
-  # Palomar's origin rule: either an original-proof entry for our own proof (its relationship
-  # "other", and every other source "background" or "other"), or, with no original-proof entry,
-  # at least one source the Lean "formalizes", "adapts" or "independently-proves".
-  # Write this list from the paper's Context paragraph: Palomar's review checks it against the paper.
-  # If the paper uses a source's arguments, that source "adapts", the paper "formalizes", and
-  # there is no original-proof entry.
-  - title: "Placeholder: the paper's title"
+  - title: "Finite termination of block alternating least squares at linear width"
     authors:
       - "Ezzeri Esa"
     type: "original-proof"
-    id: "Placeholder: this repository's GitHub URL"
+    id: "https://github.com/savarin/NLA-TR-09-smoothed-tensor-decomposition"
     location: "paper/paper.pdf and the Lean proof in this repository"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Placeholder: what the paper proves and what the Lean formalizes, then the AI disclosure.
-  - title: "Principia Mathematica, Volume 1"
-    authors:
-      - "Alfred North Whitehead"
-      - "Bertrand Russell"
+      The paper proves Theorem 1: exact recovery by the specified block alternating least squares,
+      with a unique and strictly improving minimizer at every solve, one exceptional null set for
+      all signs, and a bound on the arithmetic of every run. The Lean formalizes Theorem 1 in full.
+      GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol
+      formalizes it in Lean. The author directs the research, verification and exposition. The
+      proof has not been examined in depth by human experts; the novelty of its ideas has not been
+      established.
+  - title: "Open Problem: How Much Overparametrization Is Needed for ALS in Tensor Decomposition?"
+    authors: ["Dionysis Arvanitakis", "Vaidehi Srinivas", "Aravindan Vijayaraghavan"]
+    type: "article"
+    id: "https://proceedings.mlr.press/v336/arvanitakis26a.html"
+    location: "Section 2, Open Problem 2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Poses the question, in Proceedings of the 39th Conference on Learning Theory (COLT 2026)."
+  - title: "TR-09: Subquadratic overparameterization for iterative decomposition of smoothed tensors"
+    authors: ["Alex Townsend (catalog maintainer)"]
     type: "other"
-    id: "Placeholder: an arXiv, DOI or catalog identifier"
-    location: "Proposition *54.43"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/a80a92e75fe1cc51c038c1cc9e572ef7860f09eb/tensor-computations/TR-09"
+    location: "Problem statement, partial resolution and earlier results"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "Supplies the question in the form the paper states and the Lean answers."
+  - title: "Guarantees for Alternating Least Squares in Overparameterized Tensor Decompositions"
+    authors: ["Dionysis Arvanitakis", "Vaidehi Srinivas", "Aravindan Vijayaraghavan"]
+    type: "article"
+    id: "Advances in Neural Information Processing Systems, 2025"
+    location: "The guarantee at width O(r²)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier random-start ALS guarantee at width O(r²), cited in the paper's Section 1; not used."
+  - title: "VALG: An Agentic System for ML Theory Research and Demonstrations on COLT 2026 Open Problems"
+    authors: ["Zhang et al."]
+    type: "manuscript"
+    id: "arXiv:2608.13060"
+    location: "Section 4.1.1, Theorem 4.1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Partial progress at subquadratic width with added assumptions, cited in Section 1; not used."
+  - title: "TR-09: Uniform local ALS rates and a linear-width algebraic benchmark"
+    authors: ["Sidney Holden"]
+    type: "other"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/a80a92e75fe1cc51c038c1cc9e572ef7860f09eb/references/holden-tr09-2026-09-13/report.pdf"
+    location: "Theorem 4.1, Corollary 4.2 and Theorem 7.1"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Placeholder: where the problem was posed, and how this source relates
-      to the formal statement.
+      Local convergence and exact algebraic recovery with 2r − 1 terms, a different algorithmic
+      class, cited in Section 1; not used.
+  - title: "Random-start ALS for smoothed tensors with arbitrary orthonormal frames"
+    authors: ["Not named in the catalog"]
+    type: "other"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/a80a92e75fe1cc51c038c1cc9e572ef7860f09eb/tensor-computations/TR-09/random-start-orthogonal.md"
+    location: "The catalog's partial resolution of 29 November 2026"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Random-start ALS at width r for bases near scaled orthonormal frames, cited in Section 1;
+      not used.
+  - title: "A sharp overparameterization threshold for the finite termination of alternating least squares in canonical polyadic decomposition"
+    authors: ["X. Tan", "Q. Wang"]
+    type: "manuscript"
+    id: "doi:10.5281/zenodo.23585315"
+    location: "The finite-termination threshold r^(d−1)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Claims an obstruction for whole-factor ALS from almost every start; the paper explains in
+      Section 1 why it does not apply to these blocks and starts. Not used.
 
 status:
   scope: >-
-    Placeholder: exactly what is proved, and what remains open.
+    Complete: the Lean proves the paper's Theorem 1 for every r >= 1, n >= r + 1, arbitrary real
+    base matrices and rho > 0, with the width, the exact solve count, a unique and strictly
+    improving minimizer at every solve, one exceptional null set for all sign strings, and the
+    bound 10^7 (n+1)^5 (r+1)^4 on the counted arithmetic of every run, failed runs included. The
+    proof library and Solution have zero holes; Challenge's intentional statement hole is excluded
+    from these counts.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -74,34 +125,82 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Placeholder: model names"]
-      framework: "Placeholder: the agent framework"
+      models: ["GPT 6.3 Astra"]
+      framework: "Codex"
       tool_setup: >-
-        Placeholder: the tools the agents used.
+        GPT 6.3 Astra wrote the proof in a 21-minute local session at maximum effort, with exact
+        rational checks on small inputs as sanity tests. It later corrected the witness of Section
+        8.2 after review; only those lines changed.
       prompting_notes: >-
-        Placeholder: what the agents were given.
+        It was asked whether an earlier construction of width 11r + 1, which needed a fixed rule to
+        choose among tied minimizers, met the catalog's terms. It found instead a schedule with a
+        unique minimizer at every block, the one proved here.
+    - method: "agent"
+      models: ["GPT 6.1 Sol"]
+      framework: "Codex"
+      tool_setup: >-
+        Four separate GPT 6.1 Sol sessions. The first checked the manuscript line by line with
+        exact rational runs for r = 1, 2, 3, found an error in its witness, and confirmed the
+        corrected version. The second wrote the Lean statement and then the proof, in 90-minute
+        blocks over about eight hours; builds ran under a local guard with a time limit and a memory
+        cap. The third wrote this paper from the reviewed manuscript. The fourth refereed the paper.
+      prompting_notes: >-
+        The first reviewer was asked whether every claim is proved. The Lean agent received
+        the corrected manuscript, the review and this repository's conventions; its statement was
+        reviewed and approved before any proof work, and any defect in the mathematics was to be
+        recorded and stopped for review. The referee received the paper, the catalog page and the
+        Lean statement, with no earlier review, and wrote three verdicts.
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 reviewed the Lean statement twice before the proof began; the first review
+        asked for the arithmetic-cost clause. It checked the paper against the statement, rebuilt
+        the repository from a clean copy and ran the recorded checks.
+      prompting_notes: >-
+        It wrote the briefs for the other sessions and the repository's records; it wrote no Lean.
   notes: >-
-    Placeholder: who did what, human and AI.
+    The Lean proof follows the reviewed paper; BLUEPRINT.md maps each step to its files and
+    declarations. GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1
+    Sol formalizes it in Lean. The author directs the research, verification and exposition. The
+    proof has not been examined in depth by human experts; the novelty of its ideas has not been
+    established. No human expert has reviewed the proof.
 
 fidelity:
   divergences: >-
-    Placeholder: every way the Lean statement differs from the source
-    statement, or "none".
+    (1) The Lean statement is the paper's Theorem 1, which differs in form from the catalog's
+    question: it gives exact recovery with probability one, for every rho > 0 and every n >= r + 1,
+    where the question asks for relative error epsilon in poly(n, r, log(1/epsilon)) operations,
+    with probability 1 - o(1), for rho = r^(-q) and n beyond a polynomial threshold. The start is a
+    fixed frame of axes with random signs, and the theorem holds for every sign string; whether
+    that is the randomly initialized method the question asks for is for the catalog to judge.
+    (2) Arithmetic is counted on an exact real machine: each real addition, subtraction,
+    multiplication, division, equality test and order test costs one; reads, copies and index
+    arithmetic are free, and the six fixed rational slopes of the schedule are constants.
+    (3) Slots and cycle pairs are numbered from zero in Lean and from one in the paper.
 
 review:
   status: "agent-reviewed"
-  # The reviewers named in reviews/, each once, and no one else.
   reviewers:
-    - "Placeholder"
+    - "GPT 6.1 Sol"
   notes: >-
-    Placeholder: what was reviewed, by whom, and which checks passed.
+    reviews/ holds two independent line-by-line reviews by separate GPT 6.1 Sol sessions. On 15
+    December the first checked GPT 6.3 Astra's manuscript and found one error, in the witness of its
+    Section 6.1; Astra's revision changed only those lines, and the reviewer's dated addendum finds it
+    correct. On 20 December the second, a session that took no part in writing the paper, read this
+    paper, written from that revision, with no earlier review. It found the proof correct, Theorem 1
+    equal to the Lean statement clause by clause, and the paper's account of the catalog's conditions
+    correct, with no fixes required. Each review's scripts and outputs are kept with it, with
+    byte-for-byte copies of the revisions it read. reviews/README.md lists every change to the paper
+    since. The repository was rebuilt from a clean copy and the recorded checks run by Claude Opus
+    5.5. No human expert has reviewed the proof.
 
 alignment:
   namespace: "Result"
   statements:
-    - source: "Placeholder: the source statement"
+    - source: "OpenProblemsInNLA TR-09, problem statement; the paper's Theorem 1"
       lean: "Result.main_theorem"
       module: "Solution"
-      status: "proved"
+      status: "completed"
       note: >-
-        Placeholder: how the Lean theorem matches the source.
+        Theorem 1 clause by clause; see fidelity.divergences (1) for how it answers the question.

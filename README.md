@@ -1,90 +1,90 @@
-# math
+# NLA-TR-09: Exact decomposition of smoothed tensors by block ALS at linear width
 
-<!-- In a result repository the title is `# <catalog>-<ID>: <the catalog's title for the problem, exactly>`,
-for example `# NLA-RA-01: Optimal pivot count for RPCholesky trace approximation`. The paragraph under it has three
-parts, in this order: (1) the result in words, opening "Let …", with any limit on the claim; (2) one example a
-reader can check in their head; (3) "This answers problem <ID> of <catalog>, <who asked, or what it asks>[, in the
-negative]; <the best earlier result>." Every section below keeps its heading and its fixed sentences;
-`uv run scripts/check_records.py` checks them. -->
-The template for publishing one result per repository. It carries a placeholder result, 1 + 1 = 2 in ℝ, through
-every step: statement, proof, paper and checks. [TEMPLATE.md](TEMPLATE.md) explains the layout and how to start a
-new result.
+Let A, B and C be real n × r matrices, n ≥ r + 1, whose entries are arbitrary fixed numbers plus
+independent Gaussian noise of variance ρ²/n, and let T = Σ aᵢ ⊗ bᵢ ⊗ cᵢ. Block alternating least squares
+(ALS) refits some columns of one factor at a time by least squares. With 11r columns per factor, started from
+fixed axes with random signs, it recovers T exactly after 66r − 4 solves, for r ≥ 2, outside one null set of
+draws, whatever the signs; each solve is unique and strictly lowers the residual. For r = 1 three fits suffice:
+with n = 2, a = (1, 0), b = (1, 1) and c = (1, 2), they give (a, e₁, e₁), (a, b, e₁) and (a, b, c), and the
+squared residual falls from 10 to 9, 8 and 0. This answers problem TR-09 of OpenProblemsInNLA, which asks for
+width o(r²); the earlier guarantee for arbitrary bases used O(r²).
 
 ## Status
 
-<!-- Three fixed rows, plus a "Proof data" row only when the proof uses a certificate. In the Paper row, give the
-paper's pages and the first eight hex digits of its SHA-256; then either "the last read this revision" or "the last
-read `<first eight hex digits>…`, and reviews/ lists every change since". -->
 | Part | State |
 |---|---|
-| Paper | placeholder, 2 pages (`paper/paper.tex`, SHA-256 `8e489e2c…`). No human review. No checks yet: [reviews/](reviews/README.md) |
+| Paper | final, 17 pages (`paper/paper.tex`, SHA-256 `bd9c8564…`). No human review. AI checks only; the last read `9bc69c88…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | one theorem; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 
-<!-- One row per numbered lemma, proposition and theorem of the paper, in paper order, the main theorem last. The
-Lean file is the one the paper's \lean{…} tag names; "none" with "paper only" for a result the Lean does not cover.
-Add one sentence after the closing line only when the Lean states less than the paper. -->
 | Paper | Lean file | Proof |
 |---|---|---|
-| Lemma 2.1, Example lemma | `lean/Proof/ExampleLemma.lean` | proved |
-| Theorem 1.2 | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved |
+| Lemma 3, rank one | `lean/Proof/RankOneRecovery.lean` | proved |
+| Lemma 4, the first X fit | `lean/Proof/FirstXRecovery.lean` | proved |
+| Lemma 5, the first Y fit | `lean/Proof/FirstYRecovery.lean` | proved |
+| Lemma 6, plane projection | `lean/Proof/PlaneTensor.lean` | proved |
+| Lemma 7, auxiliary groups | `lean/Proof/AuxiliaryGroups.lean` | proved |
+| Lemma 8, the principal cycle | `lean/Proof/PrincipalCycle.lean` | proved |
+| Lemma 9, joint solves | `lean/Proof/JointSolves.lean` | proved |
+| Lemma 10, interpolation polynomials | `lean/Proof/InterpolationPolynomials.lean` | proved |
+| Lemma 11, the recorded columns span the signal | `lean/Proof/RecordedColumns.lean` | proved |
+| Lemma 12, the last block fits exactly | `lean/Proof/FinalRecordedBlock.lean` | proved |
+| Lemma 13, polynomial null sets | `lean/Proof/PolynomialNullSet.lean` | proved |
+| Lemma 14, one witness for every pair | `lean/Proof/WitnessAllPairs.lean` | proved |
+| Lemma 15, the operation count | `lean/Proof/OperationCount.lean` | proved |
+| Theorem 1 | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved |
 
-Supporting facts have files of their own, listed in [BLUEPRINT.md](BLUEPRINT.md).
+Supporting facts have files of their own, listed in [BLUEPRINT.md](BLUEPRINT.md). The Lean states everything
+Theorem 1 claims, the cost of failed runs included.
 
 ## Main results
 
-<!-- One bullet for each theorem in comparator.json, by its short name, strongest result first; at most one short
-paragraph after them, on definitions or on how the Lean form relates to the catalog's. -->
 Stated in [lean/Challenge.lean](lean/Challenge.lean), namespace `Result`; one line for each theorem Comparator checks.
 
-- `main_theorem`: 1 + 1 = 2 in ℝ.
+- `main_theorem`: for `1 ≤ r`, `r + 1 ≤ n`, every `base : Factors n r` and `0 < rho`, every run `execute r T s`
+  costs at most `arithmeticBound n r`; and some measurable `N` has `smoothedLaw base rho N = 0`, such that for every
+  draw `w ∉ N` and signs `s`, `execute r (inputTensor w) s` returns `solveCount r + 1` states, from `initial r s` to
+  `residual (inputTensor w) _ = 0`, each step the scheduled block with `designInjective`, `uniqueMinimizer` and a
+  strictly lower `residual`.
+
+`width r` is 1 for r = 1 and 11r otherwise; `solveCount r` is 3 or 66r − 4; `arithmeticBound n r` is
+10⁷(n+1)⁵(r+1)⁴. `execute` runs the whole algorithm and counts every real addition, subtraction, multiplication,
+division and comparison: each block forms its normal equations and solves them by Gauss–Jordan elimination; the run
+stops at zero residual, and fails on a missing pivot, on a step that does not lower the residual, or on a positive
+residual at the end of the schedule. `smoothedLaw` is
+Mathlib's `gaussianReal` at each base entry, variance `rho ^ 2 / n`.
 
 ## How to check it
 
-<!-- Count the Challenge's lines of Lean code without comments or blank lines, then all its lines. Each command keeps
-its comment; the build comment gives the project's build time from the Verification run, and the negative control's
-comment the exact change it must reject. Add one line for a certificate only when the proof uses one. -->
-`lean/Challenge.lean` is the only file to trust: 7 lines of Lean code (30 with comments) that state the theorem.
-Everything else is checked by machine:
+`lean/Challenge.lean` is the only file to trust: 255 lines of Lean code (360 with comments) that specify the
+algorithm, its operation count and the smoothed law, and state the theorem. Everything else is checked by machine:
 
-    lake exe cache get && lake build         # about 9 s for the project after the cache
+    lake exe cache get && lake build         # the project after the Mathlib cache
     uv run scripts/check_boundary.py         # the one target, imports and axioms
-    bash scripts/run_comparator.sh           # Comparator; Linux, or LOCAL=1 on macOS
-    bash scripts/negative_control.sh         # must reject 1 + 1 = 3 in place of 1 + 1 = 2
+    bash scripts/run_comparator.sh           # Comparator with NanoDa; Linux, or LOCAL=1 on macOS
+    bash scripts/negative_control.sh         # must reject a final residual of 1 in place of 0
 
 Further checks, each described in its README: [scripts/checks/](scripts/checks/README.md).
 
 ## Verification
 
-<!-- One row per run whose records are saved in verification/, each naming one commit: `uv run scripts/record_run.py`
-runs the four checks on the last commit, saves the records and prints the row. A Palomar row once the
-result is registered, with its public registry link and UTC date (never the status link). The closing sentence names
-the commit of the last run; `uv run scripts/check_records.py` confirms that nothing it lists has changed since. Its
-check scripts are every file in scripts/ except check_records.py and record_run.py, which check and record only. -->
 Each check on record, with its revision and date; full records in [verification/](verification/).
 
 | Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
 |---|---|---|---|---|---|---|
-| 07be22b | v4.37.0-rc1 | 1,775 jobs, 8.5 s; peak 1.7 GiB | passed; only the three standard axioms | Lean kernel: passed, 8.7 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 15.5 s | 2026-12-16 |
-| 8664957 | v4.37.0-rc1 | 1,775 jobs, 3.5 s; peak 1.0 GiB | passed; only the three standard axioms | Lean kernel: passed, 6.8 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 14.8 s | 2026-12-16 |
-| 238d3bd | v4.37.0-rc1 | 1,775 jobs, 5.4 s; peak 1.6 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 10.1 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 17.2 s | 2026-12-18 |
+| 0f05ac2 | v4.37.0-rc1 | 8,155 jobs, 202 s; peak 5.0 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 72 s; peak 3.8 GiB | baseline accepted; a final residual of 1 rejected, 112 s | 2026-12-20 |
 
-No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since 238d3bd, so its
-runs cover every later commit.
+No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since 0f05ac2, so its runs
+cover every later commit.
 
 ## Novelty and audience
 
-<!-- Four parts, in this order. (1) "Before this proof the catalog listed <ID> as partially resolved; it now lists it
-as <status> (pull request #<n>)." (2) Only when formalization.yaml says the proof adapts or builds on a source: "The
-proof builds on <source, named as the paper names it>, cited in the paper; it makes no priority claim." (3) The AI
-disclosure, from "<model> constructs the proof." to "…has not been established.", word for word as in automation.notes
-in formalization.yaml and in the paper. (4) "The paper is for readers who
-know <…>." Earlier results belong in the opening paragraph. -->
-In a result repository: the catalog's status before and after, the sources the proof builds on, the AI disclosure,
-and who the paper is for.
+Before this proof the catalog listed TR-09 as partially resolved; it has not yet been submitted to the catalog.
+GPT 6.3 Astra constructs the proof. GPT 6.1 Sol checks it line by line. GPT 6.1 Sol formalizes it in Lean. The author
+directs the research, verification and exposition. The proof has not been examined in depth by human experts; the
+novelty of its ideas has not been established. It has been checked by AI agents; see [reviews/](reviews/README.md).
+The paper is for readers who know least squares, tensors and Gaussian measure.
 
 ## License
 
-<!-- Then one sentence for each ported library: its path here, its source and commit, its license, and that its
-notices are kept. -->
 Apache-2.0; see [LICENSE](LICENSE).
