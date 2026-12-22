@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent checks of the frozen TR-09 paper, using no author implementation.
 
-Run: python3 tasks/nla-submissions/tr09-paper-review/checks.py
+Run: python3 tr09-paper-review/checks.py
 Requires the locally installed mpmath package. No network access or input-file access.
 Exact rational checks are distinguished from approximate high-precision experiments.
 The runner solves ordinary block normal equations using only T and its current factors.

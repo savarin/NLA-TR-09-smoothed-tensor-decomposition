@@ -1,6 +1,8 @@
 # TR-09 · Referee's checks
 
-Scripts and outputs of the [referee review](../2026-12-20-ai-referee.md), byte for byte as the referee left them.
+Scripts and outputs of the [referee review](../2026-12-20-ai-referee.md), byte for byte as the referee left them,
+except the run line at the top of `checks.py`, whose workspace path is shortened
+(see the [reviews index](../README.md)).
 
 - `checks.py`, `checks-output.txt`: exact rational and high-precision checks of the constants, the projection and
   cycle identities, the schedule for ranks 1 to 100, the rank-one example, interpolation ranks at ranks 2 to 4,

@@ -26,7 +26,7 @@ Both manuscript versions are kept byte for byte in [revisions/](revisions/); the
 folder that held them. Its scripts, outputs and the reviewer's own README are in
 [2026-12-15-ai-referee/](2026-12-15-ai-referee/). Its `hashes.txt` lists the files as written: two outputs of a
 file-rule check of the workspace are not kept, the report is this folder's `2026-12-15-ai-referee.md`, and the
-first line of `commands.txt`, a machine path, is shortened to `~`, so that file's digest differs. Every other file
+workspace paths in `commands.txt` are shortened to folder names, so that file's digest differs. Every other file
 matches.
 
 On 20 December, GPT 6.1 Sol, a fresh reader who took no part in writing the paper, read it line by line against the
@@ -40,10 +40,12 @@ reviewed the proof.
 The revision it read, its PDF and `changes.md` are kept byte for byte in [revisions/](revisions/). Paths in the
 report name the folders it was written in: `tr09-paper/paper/` is that revision, and `tr09-paper/sources/` held the
 catalog question, the [catalog's TR-09 page at `a80a92e`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/a80a92e75fe1cc51c038c1cc9e572ef7860f09eb/tensor-computations/TR-09/README.md)
-byte for byte (`6c193a28…`). One machine path in the report, the Lean repository's, is shortened to `~`, as in the
-verification records; the report is otherwise unchanged. The report calls the paper `paper.tex`, its file name until
-20 December; it is now `paper/preprint.tex`. The report's closing section describes a file-rule check
-of the author's workspace; that check's output concerns the workspace, not the proof, and is not kept.
+byte for byte (`6c193a28…`). Two lines of the report are shortened: its working folder, and the Lean repository's
+machine path, which now names this repository, whose `lean/Challenge.lean` has the hash the report records. The
+report is otherwise unchanged, and so is `checks.py`, apart from the workspace path in its run line. The report calls
+the paper `paper.tex`, its file name until 20 December; it is now `paper/preprint.tex`. The report's closing section
+describes a file-rule check of the author's workspace; that check's output concerns the workspace, not the proof, and
+is not kept.
 
 ## What changed since the last audit
 

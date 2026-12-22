@@ -12,11 +12,11 @@ selected-column blocks and exact real arithmetic model.
 
 ## Inputs and scope
 
-All paths below are relative to `tasks/nla-submissions/`, except for the explicitly identified Lean repository.
+All paths below are relative to the reviewer's working folder, except for the explicitly identified Lean repository.
 I read every line of `tr09-paper/paper/paper.tex` (1-1054), `refs.bib`, and `style.sty`;
 inspected the 17 rendered PDF pages; and read the catalog question in `tr09-paper/sources/catalog-TR09.md`.
 I read every line of the live Lean repository's `lean/Challenge.lean` (1-360), including all algorithm definitions.
-The Lean repository is `~/Development/lean/NLA-TR-09-smoothed-tensor-decomposition`.
+The Lean repository is this one, `NLA-TR-09-smoothed-tensor-decomposition`.
 
 SHA-256 of the exact inputs read:
 
