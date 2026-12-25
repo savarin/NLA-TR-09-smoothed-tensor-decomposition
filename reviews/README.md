@@ -59,6 +59,9 @@ Section 10 is narrowed to methods whose solves are unique and strictly improving
 Pullagurla's reported widths. Theorem 1 and its proof are unchanged. Nothing else in the paper, `paper/refs.bib` or
 `paper/style.sty` has changed.
 
+On 24 December 2026 each earlier or related result in Section 1 came to be credited in one sentence (VALG, Holden,
+Pullagurla, 512 Lab, Tan and Wang), and page one's date became 24 December 2026; the mathematics is unchanged.
+
 ## Cited files kept elsewhere
 
 | SHA-256 | File | Where |

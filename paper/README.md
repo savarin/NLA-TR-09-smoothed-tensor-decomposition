@@ -2,7 +2,7 @@
 
 *Finite termination of block alternating least squares for smoothed tensors at linear width*
 
-A preprint dated 21 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 17 pages.
+A preprint dated 24 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 17 pages.
 [BLUEPRINT.md](../BLUEPRINT.md) maps each step to its Lean file.
 
 ## Highlights
@@ -37,7 +37,7 @@ A preprint dated 21 December 2026, not peer reviewed: [preprint.pdf](preprint.pd
 | File | What it is |
 |---|---|
 | [preprint.pdf](preprint.pdf) | the paper, 17 pages |
-| [preprint.tex](preprint.tex) | its source, SHA-256 `58794c23…` |
+| [preprint.tex](preprint.tex) | its source, SHA-256 `b40c457e…` |
 | [refs.bib](refs.bib) | the references |
 | [style.sty](style.sty) | the style shared by papers made from the template |
 

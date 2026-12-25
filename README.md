@@ -15,7 +15,7 @@ choose among tied minimizers.
 
 | Part | State |
 |---|---|
-| Paper | final, 17 pages (`paper/preprint.tex`, SHA-256 `58794c23…`). No human review. AI checks only; the last read `9bc69c88…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
+| Paper | final, 17 pages (`paper/preprint.tex`, SHA-256 `b40c457e…`). No human review. AI checks only; the last read `9bc69c88…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | one theorem; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 

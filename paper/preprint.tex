@@ -23,7 +23,7 @@
 \title{Finite termination of block alternating least squares\\
 for smoothed tensors at linear width}
 \renewcommand{\shorttitle}{Finite termination of block ALS at linear width}
-\date{Preprint, 21 December 2026. Not peer reviewed.}
+\date{Preprint, 24 December 2026. Not peer reviewed.}
 \subjclass[2020]{15A69, 65F99, 90C26}
 \keywords{tensor decomposition, alternating least squares, smoothed analysis, finite termination}
 
@@ -102,35 +102,21 @@ be specified, and the trajectory must consist of the permitted optimization step
 
 The earlier ALS guarantee of Arvanitakis, Srinivas and Vijayaraghavan uses
 $k=O(r^2)$ and a random start \cite{asv2025}. The VALG work \cite{valg} reports partial
-progress at subquadratic width with additional assumptions; the catalog records those
-assumptions as a limitation of its application to Question~\ref{q:catalog}.
-The catalog also records two different kinds of supporting result by Holden
-\cite{holden}: local mixed-block convergence under nearly orthogonal Gram conditions
-(Theorem~4.1 and Corollary~4.2), and exact algebraic recovery with $2r-1$ terms
-(Theorem~7.1). The former does not provide entry from an input-independent start;
-the latter is a different algorithmic class. The catalog's November partial resolution
+progress at subquadratic width under additional assumptions.
+Holden~\cite{holden} gives local mixed-block convergence under nearly orthogonal Gram
+conditions (Theorem~4.1 and Corollary~4.2) and exact algebraic recovery with $2r-1$ terms by
+a different class of algorithm (Theorem~7.1). The catalog's November partial resolution
 \cite{orthogonal} gives random-start ALS at width $r$ for bases close to arbitrarily
-oriented, scaled orthonormal frames, including zero bases, at a large polynomial dimension
-threshold. Theorem~\ref{thm:main} preserves arbitrary base matrices.
+oriented, scaled orthonormal frames, above a large polynomial dimension threshold.
+Theorem~\ref{thm:main} preserves arbitrary base matrices.
 
 Three preprints from December 2026 are related. Pullagurla \cite{pullagurla} reports a separate
-answer to Question~\ref{q:catalog} for arbitrary bases under Gaussian smoothing: four ALS
-updates of whole factor matrices at width $8r-1$, for $r\ge1$ and $n\ge\max(2,r)$,
-from specified input-independent coordinate starts, with a prescribed choice among tied
-least-squares minimizers (Theorems~1 and~11). For $r\ge2$ and $n\ge r$, Theorem~9 gives
-three whole-factor updates at width $2r-1$ with a residual-dependent first tie choice.
-For $r\ge2$, the exact-fit arguments in both papers interpolate a matrix polynomial of
-degree at most $2r-2$. In the four-update method the third update leaves the fitted tensor
-unchanged; in Theorem~\ref{thm:main} every block solve has a unique minimizer and strictly
-lowers the loss.
-
-For full-column-rank factors, 512 Lab \cite{whitening} reports relative-error approximation
-using $r$ terms after compression and iterative whitening, followed by rank-one ALS.
-The arithmetic bound is polynomial in $n,r,\log\kappa,\log(1/\varepsilon),\log(1/\delta)$,
-where $\kappa$ is the largest factor condition number and $\delta$ is the failure probability.
-Appendices~E--F also give cyclic ALS refinement on the original tensor when an upper bound
-on the factor condition numbers is available.
-
+answer to Question~\ref{q:catalog} for arbitrary bases under Gaussian smoothing, by whole-factor
+ALS updates at width $8r-1$, or $2r-1$ when $r\ge2$, with prescribed choices among tied
+least-squares minimizers (Theorems~1, 9 and~11); for $r\ge2$ its exact-fit argument, like ours,
+interpolates a matrix polynomial of degree at most $2r-2$.
+512 Lab \cite{whitening} reports relative-error approximation with $r$ terms for
+full-column-rank factors, by compression, iterative whitening and rank-one ALS.
 Li \cite{li} reports local instability of undamped parallel ALS after column normalization
 at exact fits with unique whole-factor least-squares solves, for full-column-rank target
 factors and $r<k\le r^2$ (Theorems~3.3 and~3.4).
@@ -145,9 +131,9 @@ one; the formal code numbers them from zero. File names at the end of lemmas loc
 formal counterparts; the accompanying blueprint gives the finer correspondence.
 
 \subsection*{Why the choice of blocks and start matters}
-Tan and Wang \cite{tanwang} claim a finite-termination obstruction below width $r^{d-1}$
-for order-$d$ CP decomposition by ALS that updates one whole factor matrix at a time,
-from almost every initialization. Here $d=3$, so that threshold would be $r^2$.
+Tan and Wang \cite{tanwang} claim that, for order-$d$ CP decomposition, ALS that updates one
+whole factor matrix at a time from almost every initialization cannot terminate finitely below
+width $r^{d-1}$, which is $r^2$ here.
 Our blocks select proper subsets of columns, and our initialization is a fixed axis frame
 with finitely many random sign choices, all first factors being zero. Its distribution is
 supported on finitely many points and is singular with respect to Lebesgue measure on the

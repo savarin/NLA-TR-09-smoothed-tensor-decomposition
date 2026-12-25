@@ -112,20 +112,18 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Reports a separate answer with whole-factor updates and tied minimizers; compared in
+      Reports a separate answer with whole-factor updates and tied minimizers; cited in
       Sections 1 and 10. Not used.
   - title: "Tensor Decomposition by Iterative Whitening and Rank-One ALS"
     authors: ["512 Lab"]
     type: "manuscript"
     id: "doi:10.5281/zenodo.25391194"
-    location: "Main theorem and Appendices D–F"
+    location: "Main theorem"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
       Compression and whitening before rank-one ALS; r-term relative-error approximation
-      for full-column-rank factors, with conditioning-dependent cost. Appendices E–F give
-      cyclic ALS refinement on the original tensor given a condition-number upper bound.
-      Compared in Section 1. Not used in the proof.
+      for full-column-rank factors. Cited in Section 1. Not used in the proof.
   - title: "Overparameterization Can Destabilize Parallel Alternating Least Squares"
     authors: ["X. Li"]
     type: "manuscript"
