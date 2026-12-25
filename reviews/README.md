@@ -58,3 +58,9 @@ preprints, by Pullagurla, 512 Lab and Li, with their entries in `paper/refs.bib`
 Section 10 is narrowed to methods whose solves are unique and strictly improving, after a sentence citing
 Pullagurla's reported widths. Theorem 1 and its proof are unchanged. Nothing else in the paper, `paper/refs.bib` or
 `paper/style.sty` has changed.
+
+## Cited files kept elsewhere
+
+| SHA-256 | File | Where |
+|---|---|---|
+| `6c193a28…` | the catalog's TR-09 page ([referee](2026-12-20-ai-referee.md)) | [catalog at `a80a92e`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/a80a92e75fe1cc51c038c1cc9e572ef7860f09eb/tensor-computations/TR-09/README.md) |
